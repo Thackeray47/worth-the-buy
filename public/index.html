@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Worth The Buy | Curated Catalog</title>
+  <meta name="description" content="Curated utility & lifestyle objects. Direct orders via WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --card-bg: #131318;
+      --card-border: #22222b;
+      --card-border-hover: #353545;
+      --ink: #f4f4f7;
+      --mut: #8e8e9e;
+      --subtle: #5a5a6a;
+      --pri: #6366f1;
+      --wa: #25d366;
+      --wa-dark: #128c7e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 80px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Minimalist Header */
+    .brand-header {
+      padding: 36px 0 20px;
+      text-align: center;
+    }
+    .brand-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: #1a1a24;
+      border: 1px solid var(--card-border);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      letter-spacing: -0.5px;
+    }
+    .brand-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+    .verify-icon {
+      width: 17px;
+      height: 17px;
+      color: #38bdf8;
+    }
+
+    .brand-handle {
+      font-size: 13.5px;
+      color: var(--mut);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .brand-bio {
+      font-size: 13.5px;
+      color: #b5b5c4;
+      max-width: 440px;
+      margin: 10px auto 16px;
+      line-height: 1.5;
+    }
+
+    .announcement-bar {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      color: #dedee8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    /* Action Buttons */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--card-border);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--card-border-hover);
+    }
+    .btn-wa-header {
+      background: rgba(37, 211, 102, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(37, 211, 102, 0.25);
+    }
+    .btn-wa-header:hover {
+      background: rgba(37, 211, 102, 0.18);
+    }
+
+    /* Search & Categories */
+    .search-box {
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 11px 14px 11px 40px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus {
+      border-color: #3f3f52;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--mut);
+    }
+
+    .category-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      margin-bottom: 18px;
+    }
+    .category-scroll::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      flex: none;
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--mut);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cat-chip:hover {
+      color: var(--ink);
+      border-color: var(--card-border-hover);
+    }
+    .cat-chip.active {
+      background: #fff;
+      color: #0b0b0e;
+      border-color: #fff;
+      font-weight: 600;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 420px) {
+      .product-grid { gap: 10px; }
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .product-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-2px);
+    }
+
+    .img-wrap {
+      aspect-ratio: 1;
+      width: 100%;
+      background: #181820;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .img-wrap img {
+      transform: scale(1.03);
+    }
+    .placeholder-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--subtle);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 15, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e4e4ed;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .sold-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 11, 14, 0.85);
+      backdrop-filter: blur(2px);
+      color: #9494a3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 4px;
+    }
+    .product-cat {
+      font-size: 11px;
+      color: var(--mut);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-desc {
+      font-size: 12px;
+      color: var(--mut);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 2px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .product-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .btn-order-wa {
+      width: 100%;
+      background: rgba(37, 211, 102, 0.1);
+      color: #34d399;
+      border: 1px solid rgba(37, 211, 102, 0.25);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+    .btn-order-wa:hover {
+      background: rgba(37, 211, 102, 0.18);
+    }
+    .btn-sold-disabled {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--subtle);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 9px;
+      border-radius: 10px;
+      margin-top: 8px;
+      cursor: not-allowed;
+      border: 1px solid var(--card-border);
+    }
+
+    /* Modal / Order Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #141419;
+      border: 1px solid var(--card-border);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px 20px 0 0;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    @media (min-width: 600px) {
+      .modal-card { border-radius: 18px; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .btn-close {
+      background: transparent;
+      border: none;
+      color: var(--mut);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .btn-close:hover { color: #fff; }
+
+    .order-summary-box {
+      display: flex;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-prod-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: #1e1e28;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .modal-prod-img img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-prod-details { flex: 1; min-width: 0; }
+    .modal-prod-name { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+    .modal-prod-price { font-size: 14px; font-weight: 700; color: #34d399; }
+
+    /* Quantity Controls */
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      background: #20202c;
+      color: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .qty-display {
+      font-weight: 600;
+      font-size: 13.5px;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mut);
+      margin-bottom: 4px;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: #181820;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: #3f3f52;
+    }
+
+    .total-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+    .total-banner span { font-size: 13px; color: var(--mut); }
+    .total-banner strong { font-size: 16px; font-weight: 700; color: #fff; }
+
+    .btn-send-wa {
+      width: 100%;
+      background: var(--wa);
+      color: #052e16;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-send-wa:hover { background: #20ba59; }
+
+    /* Footer */
+    .store-footer {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 12px;
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+    }
+    .store-footer a { color: var(--subtle); text-decoration: none; }
+    .store-footer a:hover { color: var(--mut); }
+
+    /* Floating WhatsApp Button */
+    .floating-wa-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--wa);
+      color: #052e16;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      text-decoration: none;
+      z-index: 50;
+      transition: transform 0.15s ease;
+    }
+    .floating-wa-btn:hover { transform: translateY(-1px); }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 75px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      color: #0b0b0e;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Brand Profile Header -->
+    <header class="brand-header">
+      <div class="brand-avatar" id="storeAvatar">W</div>
+      <h1 class="brand-title">
+        <span id="storeName">Worth The Buy</span>
+        <svg class="verify-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
+        </svg>
+      </h1>
+      <div class="brand-handle" id="storeHandle">@vexel_worththebuy_7</div>
+      <p class="brand-bio" id="storeBio">Curated smart utility & aesthetic lifestyle objects.</p>
+
+      <!-- Announcement Bar -->
+      <div class="announcement-bar" id="storeAnnounce">
+        <span class="pulse-dot"></span>
+        <span id="announceText">New drops weekly • Direct orders via WhatsApp</span>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="action-row">
+        <a href="https://www.instagram.com/vexel_worththebuy_7/" target="_blank" rel="noopener" class="btn btn-outline" id="igLink">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.13-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+        <a href="#" id="directWaBtn" target="_blank" rel="noopener" class="btn btn-wa-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          WhatsApp Chat
+        </a>
+      </div>
+    </header>
+
+    <!-- Search & Filters -->
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search products...">
+    </div>
+
+    <div class="category-scroll" id="catScroll">
+      <button class="cat-chip active" data-cat="All">All</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer class="store-footer">
+      <p>© <span id="year">2026</span> Worth The Buy</p>
+      <p style="margin-top:6px;">
+        <a href="/admin.html">Admin Portal</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- WhatsApp Floating Sticky -->
+  <a href="#" id="floatingWa" target="_blank" rel="noopener" class="floating-wa-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    <span>Chat</span>
+  </a>
+
+  <!-- WhatsApp Order Checkout Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Place WhatsApp Order</div>
+        <button class="btn-close" id="closeModal">✕</button>
+      </div>
+
+      <!-- Selected Product Info -->
+      <div class="order-summary-box">
+        <div class="modal-prod-img" id="modalImg"></div>
+        <div class="modal-prod-details">
+          <div class="modal-prod-name" id="modalName">Product</div>
+          <div class="modal-prod-price" id="modalPrice">₹0</div>
+          <div class="qty-controls">
+            <span style="font-size:12px; color:var(--mut);">Quantity:</span>
+            <button class="qty-btn" id="qtyMinus">-</button>
+            <span class="qty-display" id="qtyValue">1</span>
+            <button class="qty-btn" id="qtyPlus">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Details Form -->
+      <form id="orderForm">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" class="form-input" id="custName" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">WhatsApp Number *</label>
+          <input type="tel" class="form-input" id="custPhone" placeholder="10-digit phone number" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Delivery Address *</label>
+          <textarea class="form-textarea" id="custAddress" rows="2" placeholder="House/Flat number, Street, Landmark" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">City & Pincode *</label>
+          <input type="text" class="form-input" id="custCityPin" placeholder="City and Pincode" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Note (Optional)</label>
+          <input type="text" class="form-input" id="custNote" placeholder="Any special delivery instructions">
+        </div>
+
+        <!-- Total Calculation -->
+        <div class="total-banner">
+          <span>Total Amount:</span>
+          <strong id="modalTotal">₹0</strong>
+        </div>
+
+        <button type="submit" class="btn btn-send-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span>Send Order via WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast">Order recorded</div>
+
+  <script>
+    let allProducts = [];
+    let currentCategory = 'All';
+    let searchQuery = '';
+    let storeProfile = {};
+    let selectedProduct = null;
+    let selectedQuantity = 1;
+
+    const productGrid = document.getElementById('productGrid');
+    const catScroll = document.getElementById('catScroll');
+    const searchInput = document.getElementById('searchInput');
+    const orderModal = document.getElementById('orderModal');
+    const closeModal = document.getElementById('closeModal');
+    const orderForm = document.getElementById('orderForm');
+    const toast = document.getElementById('toast');
+
+    // Utility: Clean phone number and ensure country code
+    function formatWhatsAppNumber(phone) {
+      if (!phone) return '919920060110';
+      let digits = String(phone).replace(/\D/g, '');
+      if (digits.length === 10) {
+        digits = '91' + digits;
+      }
+      return digits;
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2600);
+    }
+
+    async function init() {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      await fetchSettings();
+      await fetchProducts();
+    }
+
+    async function fetchSettings() {
+      try {
+        const res = await fetch('/api/settings');
+        const data = await res.json();
+        if (data.success && data.profile) {
+          storeProfile = data.profile;
+          document.getElementById('storeName').textContent = storeProfile.name || 'Worth The Buy';
+          document.getElementById('storeHandle').textContent = '@' + (storeProfile.handle || 'vexel_worththebuy_7');
+          document.getElementById('storeBio').textContent = storeProfile.bio || '';
+          
+          if (storeProfile.announce) {
+            document.getElementById('storeAnnounce').style.display = 'inline-flex';
+            document.getElementById('announceText').textContent = storeProfile.announce;
+          } else {
+            document.getElementById('storeAnnounce').style.display = 'none';
+          }
+
+          if (storeProfile.avatar) {
+            document.getElementById('storeAvatar').innerHTML = `<img src="${storeProfile.avatar}" alt="Avatar">`;
+          } else {
+            const initial = (storeProfile.name || 'W')[0].toUpperCase();
+            document.getElementById('storeAvatar').textContent = initial;
+          }
+
+          const waNum = formatWhatsAppNumber(storeProfile.whatsapp);
+          const defaultWaUrl = `https://wa.me/${waNum}?text=${encodeURIComponent('Hello Worth The Buy, I would like to inquire about your products.')}`;
+          document.getElementById('directWaBtn').href = defaultWaUrl;
+          document.getElementById('floatingWa').href = defaultWaUrl;
+
+          if (storeProfile.instagram) {
+            document.getElementById('igLink').href = storeProfile.instagram;
+          }
+        }
+      } catch (err) {
+        console.error('Settings load error:', err);
+      }
+    }
+
+    async function fetchProducts() {
+      try {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        if (data.success) {
+          allProducts = data.products || [];
+          buildCategories();
+          renderProducts();
+        }
+      } catch (err) {
+        console.error('Products load error:', err);
+        productGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--mut);">Unable to load catalog.</div>';
+      }
+    }
+
+    function buildCategories() {
+      const cats = ['All', ...new Set(allProducts.map(p => p.cat).filter(Boolean))];
+      catScroll.innerHTML = '';
+      cats.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = `cat-chip ${c === currentCategory ? 'active' : ''}`;
+        btn.textContent = c;
+        btn.onclick = () => {
+          currentCategory = c;
+          document.querySelectorAll('.cat-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderProducts();
+        };
+        catScroll.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const filtered = allProducts.filter(p => {
+        const matchesCat = (currentCategory === 'All') || (p.cat && p.cat.toLowerCase() === currentCategory.toLowerCase());
+        const query = searchQuery.toLowerCase();
+        const matchesQuery = !query || 
+          (p.name && p.name.toLowerCase().includes(query)) ||
+          (p.desc && p.desc.toLowerCase().includes(query)) ||
+          (p.cat && p.cat.toLowerCase().includes(query));
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--mut);font-size:13.5px;">No products found.</div>';
+        return;
+      }
+
+      productGrid.innerHTML = filtered.map(p => {
+        const priceDisplay = p.price ? `₹${p.price}` : 'Inquire for Price';
+        const imgHtml = p.img 
+          ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` 
+          : `<svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`;
+        const badgeHtml = p.badge ? `<span class="product-tag">${p.badge}</span>` : '';
+        const soldOverlay = p.sold ? `<div class="sold-overlay">Sold Out</div>` : '';
+
+        const actionBtn = p.sold 
+          ? `<button class="btn-sold-disabled" disabled>Out of Stock</button>`
+          : `<button class="btn btn-order-wa" onclick="openOrderModal('${p.id}')">Order via WhatsApp</button>`;
+
+        return `
+          <div class="product-card">
+            <div class="img-wrap">
+              ${imgHtml}
+              ${badgeHtml}
+              ${soldOverlay}
+            </div>
+            <div class="product-info">
+              <span class="product-cat">${p.cat || 'Utility'}</span>
+              <h3 class="product-name">${p.name}</h3>
+              <p class="product-desc">${p.desc || ''}</p>
+              <div class="price-row">
+                <span class="product-price">${priceDisplay}</span>
+              </div>
+              ${actionBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderProducts();
+    });
+
+    window.openOrderModal = function(productId) {
+      const p = allProducts.find(item => item.id === productId);
+      if (!p) return;
+      selectedProduct = p;
+      selectedQuantity = 1;
+
+      document.getElementById('modalName').textContent = p.name;
+      document.getElementById('modalPrice').textContent = p.price ? `₹${p.price}` : 'Price upon inquiry';
+      document.getElementById('qtyValue').textContent = selectedQuantity;
+
+      if (p.img) {
+        document.getElementById('modalImg').innerHTML = `<img src="${p.img}" alt="${p.name}">`;
+      } else {
+        document.getElementById('modalImg').innerHTML = `<svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`;
+      }
+
+      updateModalTotal();
+      orderModal.classList.add('open');
+    };
+
+    function updateModalTotal() {
+      if (!selectedProduct) return;
+      const unit = parseFloat(selectedProduct.price) || 0;
+      if (unit > 0) {
+        document.getElementById('modalTotal').textContent = `₹${unit * selectedQuantity}`;
+      } else {
+        document.getElementById('modalTotal').textContent = 'Confirm on WhatsApp';
+      }
+    }
+
+    document.getElementById('qtyPlus').onclick = () => {
+      selectedQuantity++;
+      document.getElementById('qtyValue').textContent = selectedQuantity;
+      updateModalTotal();
+    };
+
+    document.getElementById('qtyMinus').onclick = () => {
+      if (selectedQuantity > 1) {
+        selectedQuantity--;
+        document.getElementById('qtyValue').textContent = selectedQuantity;
+        updateModalTotal();
+      }
+    };
+
+    closeModal.onclick = () => { orderModal.classList.remove('open'); };
+    orderModal.onclick = (e) => { if (e.target === orderModal) orderModal.classList.remove('open'); };
+
+    orderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedProduct) return;
+
+      const custName = document.getElementById('custName').value.trim();
+      const custPhone = document.getElementById('custPhone').value.trim();
+      const custAddress = document.getElementById('custAddress').value.trim();
+      const custCityPin = document.getElementById('custCityPin').value.trim();
+      const custNote = document.getElementById('custNote').value.trim();
+
+      const unitPrice = parseFloat(selectedProduct.price) || 0;
+      const totalAmount = unitPrice > 0 ? `₹${unitPrice * selectedQuantity}` : 'Inquiry';
+
+      try {
+        await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            productId: selectedProduct.id,
+            productName: selectedProduct.name,
+            price: selectedProduct.price || '0',
+            quantity: selectedQuantity,
+            total: totalAmount,
+            customerName: custName,
+            customerPhone: custPhone,
+            address: custAddress,
+            cityPin: custCityPin,
+            note: custNote
+          })
+        });
+      } catch (err) {
+        console.warn('Could not record order on server:', err);
+      }
+
+      const waMessage = 
+`Hello Worth The Buy,
+I would like to order:
+
+Product: ${selectedProduct.name}
+Quantity: ${selectedQuantity}
+Total: ${totalAmount}
+
+Customer Details:
+Name: ${custName}
+Phone: ${custPhone}
+Address: ${custAddress}
+City & Pincode: ${custCityPin}
+${custNote ? `Note: ${custNote}\n` : ''}
+Please share payment details to confirm. Thank you.`;
+
+      const cleanWaNum = formatWhatsAppNumber(storeProfile.whatsapp);
+      const waUrl = `https://wa.me/${cleanWaNum}?text=${encodeURIComponent(waMessage)}`;
+
+      showToast('Opening WhatsApp...');
+      orderModal.classList.remove('open');
+
+      setTimeout(() => {
+        window.open(waUrl, '_blank');
+      }, 300);
+    });
+
+    init();
+  </script>
+</body>
+</html>

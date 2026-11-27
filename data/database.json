@@ -1,0 +1,116 @@
+{
+  "profile": {
+    "name": "Worth The Buy",
+    "handle": "vexel_worththebuy_7",
+    "bio": "Curated smart utility & aesthetic lifestyle objects.",
+    "announce": "New drops weekly • Direct orders via WhatsApp",
+    "whatsapp": "919920060110",
+    "instagram": "https://www.instagram.com/vexel_worththebuy_7/",
+    "currency": "₹",
+    "avatar": "",
+    "banner": ""
+  },
+  "admin": {
+    "username": "admin",
+    "password": "password123"
+  },
+  "products": [
+    {
+      "id": "p1795800820290",
+      "name": "Diecast Model Car",
+      "price": "200",
+      "cat": "Collectibles",
+      "desc": "Detailed diecast scale model car in vivid red finish.",
+      "emoji": "",
+      "img": "/uploads/prod_1795800820283_9291.jpeg",
+      "badge": "Popular",
+      "sold": false,
+      "createdAt": "2026-11-27T17:33:40.290Z"
+    },
+    {
+      "id": "p1",
+      "name": "Phone Stand Keychain",
+      "price": "80",
+      "cat": "Utility",
+      "desc": "Ultra-compact foldable phone stand keychain.",
+      "emoji": "",
+      "img": "",
+      "badge": "Bestseller",
+      "sold": false,
+      "createdAt": "2026-11-27T17:18:09.355Z"
+    },
+    {
+      "id": "p2",
+      "name": "Mantis Blade Display",
+      "price": "999",
+      "cat": "Decor",
+      "desc": "Cyberpunk inspired collectible display piece with stand.",
+      "emoji": "",
+      "img": "",
+      "badge": "Trending",
+      "sold": false,
+      "createdAt": "2026-11-27T17:18:09.355Z"
+    },
+    {
+      "id": "p3",
+      "name": "Minimalist Key Rack",
+      "price": "399",
+      "cat": "Utility",
+      "desc": "Sleek wall-mounted key holder with magnetic lock.",
+      "emoji": "",
+      "img": "",
+      "badge": "",
+      "sold": false,
+      "createdAt": "2026-11-27T17:18:09.355Z"
+    },
+    {
+      "id": "p4",
+      "name": "Banana Katana Desk Toy",
+      "price": "350",
+      "cat": "Collectibles",
+      "desc": "Smooth flick collapsible desk toy with matte finish.",
+      "emoji": "",
+      "img": "",
+      "badge": "Trending",
+      "sold": false,
+      "createdAt": "2026-11-27T17:18:09.355Z"
+    },
+    {
+      "id": "p5",
+      "name": "Samurai Cat Figurine",
+      "price": "249",
+      "cat": "Decor",
+      "desc": "Miniature warrior sculpture for desks and shelves.",
+      "emoji": "",
+      "img": "",
+      "badge": "",
+      "sold": false,
+      "createdAt": "2026-11-27T17:18:09.355Z"
+    },
+    {
+      "id": "p6",
+      "name": "Dark Knight Bust",
+      "price": "199",
+      "cat": "Decor",
+      "desc": "Matte black stylized desktop sculpture.",
+      "emoji": "",
+      "img": "",
+      "badge": "",
+      "sold": false,
+      "createdAt": "2026-11-27T17:18:09.355Z"
+    },
+    {
+      "id": "p7",
+      "name": "Geometric Panther Sculpture",
+      "price": "399",
+      "cat": "Decor",
+      "desc": "Polygonal aesthetic statue with geometric facets.",
+      "emoji": "",
+      "img": "",
+      "badge": "New",
+      "sold": false,
+      "createdAt": "2026-11-27T17:18:09.355Z"
+    }
+  ],
+  "orders": []
+}
